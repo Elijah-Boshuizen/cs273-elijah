@@ -39,6 +39,9 @@ tr:nth-child(even) { background: #f5f5f5; }
 </head>
 <body>
 <h1>Pokedex</h1>
+<?php if (isset($_GET['added'])): ?>
+    <p style="color: green;">Pokemon added successfully!</p>
+<?php endif; ?>
 <p>Showing all pokemon with thier information.</p>
 <?php if (isset($error)): ?>
 <p class='error'><?= htmlspecialchars($error) ?></p>
@@ -80,3 +83,4 @@ tr:nth-child(even) { background: #f5f5f5; }
 <?php endif; ?>
 </body>
 </html>
+<a href='insert.php'>Add New Record</a>
