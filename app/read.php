@@ -3,19 +3,20 @@
 require __DIR__ . '/db.php';
 // ── 2. Query ─────────────────────────────────────────────────
 // Use one of your Phase 5A JOIN queries here
-$sql = SELECT p.pkmnName, t.TypeName, p.Hp, p.Attack, p.Defense, p.SpeAtt, p.SpeDef, p.Speed
+$sql = "SELECT p.pkmnName, t.TypeName, p.Hp, p.Attack, p.Defense, p.SpeAtt, p.SpeDef, p.Speed
 FROM Pokemon p
 INNER JOIN Pokemon_Types pt ON p.PkmnID = pt.PkmnID
 INNER JOIN Types t ON t.TypeId = pt.TypeId
-WHERE t.TypeName = 'FIRE';
+WHERE t.TypeName = 'FIRE'
+GROUP BY  p.pkmnName, p.Hp, p.Attack, p.Defense, p.SpeAtt, p.SpeDef, p.Speed";
 try {
 $stmt = $pdo->prepare($sql);
 $stmt->execute();
-$rentals = $stmt->fetchAll();
+$pokemon = $stmt->fetchAll();
 } catch (PDOException $e) {
 error_log($e->getMessage());
-$rentals = [];
-$error = 'Could not load rentals. Please try again.';
+$pokemon = [];
+$error = 'Could not load pokemon. Please try again.';
 }
 ?>
 
@@ -44,32 +45,38 @@ tr:nth-child(even) { background: #f5f5f5; }
 <?php elseif (empty($pokemon)): ?>
 <p class='no-results'>No pokemon found.</p>
 <?php else: ?>
-<p><?= count($pokemon) ?> rental(s) found.</p>
+<p><?= count($pokemon) ?> pokemon found.</p>
 
 
 <table>
 <thead>
 <tr>
-<th>Pokemon</th>
-<th>Pre-Evo</th>
-<th>Height</th>
-<th>Weight</th>
+    <th>Pokemon</th>
+    <th>Type</th>
+    <th>Hp</th>
+    <th>Attack</th>
+    <th>Defense</th>
+    <th>Special Attack</th>
+    <th>Special Defens</th>
+    <th>Speed</th>
 </tr>
 </thead>
 <tbody>
-<?php foreach ($Pokemon as $row): ?>
+<?php foreach ($pokemon as $row): ?>
 <tr>
-<td><?= htmlspecialchars($row['PkmnName']) ?></td>
-<td><?= htmlspecialchars($row['PreEvo']) ?></td>
-<td><?= htmlspecialchars($row['HeightFeet'] . ' ft. ' . $row['HeightInch'] . ' inchs') ?></td>
-<td><?= htmlspecialchars($row['Weight']) ?></td>
+    <td><?= htmlspecialchars($row['pkmnName']) ?></td>
+    <td><?= htmlspecialchars($row['TypeName']) ?></td>
+    <td><?= htmlspecialchars($row['Hp']) ?></td>
+    <td><?= htmlspecialchars($row['Attack'] ?? '') ?></td>
+    <td><?= htmlspecialchars($row['Defense'] ?? '') ?></td>
+    <td><?= htmlspecialchars($row['SpeAtt'] ?? '') ?></td>
+    <td><?= htmlspecialchars($row['SpeDef'] ?? '') ?></td>
+    <td><?= htmlspecialchars($row['Speed'] ?? '') ?></td>
 </tr>
 <?php endforeach; ?>
 </tbody>
 </table>
+</table>
 <?php endif; ?>
 </body>
 </html>
-
-
-<?php endif; ?>
