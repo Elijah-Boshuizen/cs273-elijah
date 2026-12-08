@@ -1,3 +1,5 @@
+# Phase 4 - Schema
+
 🔴 Pokemon Database
 
 A MySQL database design for storing Pokemon information, including stats, types, abilities, egg groups, evolutions and moves.
