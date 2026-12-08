@@ -1,4 +1,4 @@
-3 Phase 5 - JOIN Queries
+# Phase 5 - JOIN Queries
 
 ## Q1: Fire types and Stats
 **Objectives:** Objective 2 - Store Pokemon Stats and Objective 4 - catalogue pokemon Types.
